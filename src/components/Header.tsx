@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const navItems = [
-  { label: "Projects", path: "/work" },
-  { label: "About", path: "/about" },
-  { label: "Contact", path: "/contact" },
+  { label: { en: "Projects", es: "Proyectos" }, path: "/work" },
+  { label: { en: "About", es: "Acerca de" }, path: "/about" },
+  { label: { en: "Contact", es: "Contacto" }, path: "/contact" },
 ];
 
 interface HeaderProps {
@@ -19,6 +20,7 @@ export function Header({ revealMode = false }: HeaderProps) {
   const [mounted, setMounted] = useState(false);
   const location = useLocation();
   const { theme, setTheme } = useTheme();
+  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     setMounted(true);
@@ -42,6 +44,36 @@ export function Header({ revealMode = false }: HeaderProps) {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
+  const languageSelector = (
+    <div className="flex items-center gap-1.5 text-xs font-sans tracking-widest uppercase" role="group" aria-label="Language selector">
+      <button
+        type="button"
+        onClick={() => setLanguage("en")}
+        aria-pressed={language === "en"}
+        className={`transition-colors ${
+          language === "en"
+            ? "text-foreground font-medium"
+            : "text-foreground/50 hover:text-foreground"
+        }`}
+      >
+        EN
+      </button>
+      <span className="text-foreground/30" aria-hidden="true">/</span>
+      <button
+        type="button"
+        onClick={() => setLanguage("es")}
+        aria-pressed={language === "es"}
+        className={`transition-colors ${
+          language === "es"
+            ? "text-foreground font-medium"
+            : "text-foreground/50 hover:text-foreground"
+        }`}
+      >
+        ES
+      </button>
+    </div>
+  );
+
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -57,7 +89,7 @@ export function Header({ revealMode = false }: HeaderProps) {
             to="/" 
             className="font-display text-lg font-semibold tracking-tight text-foreground hover:opacity-70 transition-opacity"
           >
-            Jordan Studio
+            Howard Cardozo
           </Link>
 
           {/* Desktop Navigation - Centered */}
@@ -72,13 +104,14 @@ export function Header({ revealMode = false }: HeaderProps) {
                     : "text-foreground/80 hover:text-foreground"
                 }`}
               >
-                {item.label}
+                {item.label[language]}
               </Link>
             ))}
           </nav>
 
-          {/* Right - Theme Toggle */}
-          <div className="hidden md:flex items-center">
+          {/* Right - Language & Theme Toggle */}
+          <div className="hidden md:flex items-center gap-4">
+            {languageSelector}
             <button
               onClick={toggleTheme}
               className="p-2 text-foreground/60 hover:text-foreground transition-colors"
@@ -89,7 +122,8 @@ export function Header({ revealMode = false }: HeaderProps) {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="md:hidden flex items-center gap-3">
+            {languageSelector}
             <button
               onClick={toggleTheme}
               className="p-2 text-foreground/60 hover:text-foreground transition-colors"
@@ -120,7 +154,7 @@ export function Header({ revealMode = false }: HeaderProps) {
                 className="text-4xl font-display text-foreground animate-fade-in-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                {item.label}
+                {item.label[language]}
               </Link>
             ))}
           </nav>
