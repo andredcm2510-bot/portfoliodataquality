@@ -1,64 +1,73 @@
-import { Download, FileSpreadsheet } from "lucide-react";
+import { Database, Download, FileCode2, FileSpreadsheet, FileText } from "lucide-react";
 import { Language } from "@/contexts/LanguageContext";
-import { ProjectWorkbookFile } from "@/data/projects";
+import { ProjectDeliverable } from "@/data/projects";
 
 interface ProjectFilesCardProps {
-  workbookFile: ProjectWorkbookFile | null;
+  deliverables: ProjectDeliverable[];
   language: Language;
 }
 
 const copy = {
   en: {
-    button: "Download Excel Workbook",
-    pendingTitle: "Excel Workbook (.xlsx)",
-    pendingNote: "This button will be enabled once the Excel workbook file is uploaded.",
-    readyNote: "Includes raw synthetic records, cleaning workflow, validation checks, and summary.",
+    download: "Download",
+    pending: "Pending upload",
   },
   es: {
-    button: "Descargar Libro de Excel",
-    pendingTitle: "Libro de Excel (.xlsx)",
-    pendingNote: "Este botón se habilitará únicamente cuando se haya cargado el archivo de Excel correspondiente.",
-    readyNote: "Incluye registros sintéticos originales, flujo de limpieza, validaciones y resumen.",
+    download: "Descargar",
+    pending: "Pendiente de carga",
   },
 };
 
-export function ProjectFilesCard({ workbookFile, language }: ProjectFilesCardProps) {
+function DeliverableIcon({ type }: { type: ProjectDeliverable["fileType"] }) {
+  if (type === "xlsx" || type === "csv") return <FileSpreadsheet size={20} className="text-foreground shrink-0 mt-0.5" />;
+  if (type === "sql" || type === "py" || type === "json") return <FileCode2 size={20} className="text-foreground shrink-0 mt-0.5" />;
+  if (type === "sqlite") return <Database size={20} className="text-foreground shrink-0 mt-0.5" />;
+  return <FileText size={20} className="text-foreground shrink-0 mt-0.5" />;
+}
+
+export function ProjectFilesCard({ deliverables, language }: ProjectFilesCardProps) {
   const t = copy[language];
 
   return (
-    <div className="border border-separator p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div className="flex items-start gap-4">
-        <FileSpreadsheet size={24} className="text-foreground shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <p className="font-display text-lg font-semibold text-foreground">
-            {workbookFile ? workbookFile.filename : t.pendingTitle}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {workbookFile ? t.readyNote : t.pendingNote}
-          </p>
-        </div>
-      </div>
+    <div className="space-y-3">
+      {deliverables.map((file) => (
+        <div
+          key={file.filename}
+          className="border border-separator p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-start gap-3.5 min-w-0">
+            <DeliverableIcon type={file.fileType} />
+            <div className="space-y-1 min-w-0">
+              <p className="font-display text-base md:text-lg font-semibold text-foreground break-all">
+                {file.label[language]}
+              </p>
+              <p className="text-xs font-mono text-muted-foreground">{file.filename}</p>
+              <p className="text-sm text-muted-foreground">{file.description[language]}</p>
+            </div>
+          </div>
 
-      {workbookFile ? (
-        <a
-          href={workbookFile.url}
-          download={workbookFile.filename}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-sans uppercase tracking-widest bg-foreground text-background hover:opacity-85 transition-opacity shrink-0"
-        >
-          <Download size={16} />
-          <span>{t.button}</span>
-        </a>
-      ) : (
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-sans uppercase tracking-widest border border-separator text-muted-foreground opacity-50 cursor-not-allowed shrink-0"
-        >
-          <Download size={16} />
-          <span>{t.button}</span>
-        </button>
-      )}
+          {file.url ? (
+            <a
+              href={file.url}
+              download={file.filename}
+              className="min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-sans uppercase tracking-widest bg-foreground text-background hover:opacity-85 transition-opacity shrink-0"
+            >
+              <Download size={15} />
+              <span>{t.download}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-sans uppercase tracking-widest border border-separator text-muted-foreground opacity-60 cursor-not-allowed shrink-0"
+            >
+              <Download size={15} />
+              <span>{t.pending}</span>
+            </button>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

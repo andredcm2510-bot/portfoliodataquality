@@ -28,6 +28,12 @@ export function ProjectListItem({ project, language }: ProjectListItemProps) {
           {/* Main Info */}
           <div className="space-y-4 max-w-2xl">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest">
+              <span className={isHovered ? "text-accent-foreground/70 font-mono" : "text-muted-foreground font-mono"}>
+                {project.number}
+              </span>
+              <span className={isHovered ? "text-accent-foreground/60" : "text-muted-foreground"} aria-hidden="true">
+                /
+              </span>
               <span className={isHovered ? "text-accent-foreground" : "text-foreground"}>
                 {project.category[language]}
               </span>
@@ -87,7 +93,7 @@ export function ProjectListItem({ project, language }: ProjectListItemProps) {
 
           {/* Hover Image */}
           <div 
-            className={`hidden xl:block fixed right-16 top-1/2 -translate-y-1/2 w-64 aspect-[3/4] pointer-events-none z-40 transition-all duration-300 ${
+            className={`hidden xl:block fixed right-12 top-1/2 -translate-y-1/2 w-[24rem] bg-background border border-separator p-2 shadow-2xl pointer-events-none z-40 transition-all duration-300 ${
               isHovered 
                 ? "opacity-100 translate-x-0" 
                 : "opacity-0 translate-x-4"
@@ -96,7 +102,9 @@ export function ProjectListItem({ project, language }: ProjectListItemProps) {
             <img
               src={project.coverImage}
               alt={project.title[language]}
-              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block"
             />
           </div>
         </div>

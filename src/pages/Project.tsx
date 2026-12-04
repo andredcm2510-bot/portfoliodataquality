@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { CaseStudySection } from "@/components/CaseStudySection";
+import { ProjectEvidenceGallery } from "@/components/ProjectEvidenceGallery";
 import { ProjectFilesCard } from "@/components/ProjectFilesCard";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { projects } from "@/data/projects";
@@ -15,15 +16,17 @@ const sectionCopy = {
     back: "Back to projects",
     sections: {
       overview: "Project Overview",
-      problem: "Problem Statement",
+      problem: "Business Problem",
       objectives: "Objectives",
-      dataset: "Dataset",
+      dataset: "Dataset & Technical Scope",
       methodology: "Methodology",
       cleaning: "Data Cleaning Process",
       validation: "Validation Rules",
-      results: "Results",
+      codeExamples: "Code & Execution Examples",
+      results: "Results & Quality Indicators",
       limitations: "Limitations",
-      files: "Project Files",
+      screenshots: "Project Screenshots",
+      files: "Downloadable Deliverables",
     },
   },
   es: {
@@ -34,15 +37,17 @@ const sectionCopy = {
     back: "Volver a proyectos",
     sections: {
       overview: "Resumen del Proyecto",
-      problem: "Planteamiento del Problema",
+      problem: "Problema de Negocio",
       objectives: "Objetivos",
-      dataset: "Conjunto de Datos",
+      dataset: "Conjunto de Datos y Alcance Técnico",
       methodology: "Metodología",
       cleaning: "Proceso de Limpieza de Datos",
       validation: "Reglas de Validación",
-      results: "Resultados",
+      codeExamples: "Ejemplos de Código y Ejecución",
+      results: "Resultados e Indicadores de Calidad",
       limitations: "Limitaciones",
-      files: "Archivos del Proyecto",
+      screenshots: "Capturas del Proyecto",
+      files: "Entregables Descargables",
     },
   },
 };
@@ -57,15 +62,17 @@ const Project = () => {
   }
 
   const t = sectionCopy[language];
+  let sectionCounter = 0;
+  const nextIndex = () => String(++sectionCounter).padStart(2, "0");
 
   return (
     <Layout noPadding headerRevealMode showEchelonFooter>
       {/* Hero - Full Screen */}
-      <section className="relative h-screen overflow-hidden">
+      <section className="relative h-dvh overflow-hidden bg-background">
         <img
           src={project.coverImage}
           alt={project.title[language]}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-contain opacity-25 p-6 sm:p-12"
         />
         <div className="absolute inset-0 bg-background/60" />
         
@@ -130,15 +137,15 @@ const Project = () => {
 
       {/* Structured Case Study Sections */}
       <div className="container-wide pb-12">
-        <CaseStudySection index="01" title={t.sections.overview}>
+        <CaseStudySection index={nextIndex()} title={t.sections.overview}>
           <p>{project.overview[language]}</p>
         </CaseStudySection>
 
-        <CaseStudySection index="02" title={t.sections.problem}>
+        <CaseStudySection index={nextIndex()} title={t.sections.problem}>
           <p>{project.problemStatement[language]}</p>
         </CaseStudySection>
 
-        <CaseStudySection index="03" title={t.sections.objectives}>
+        <CaseStudySection index={nextIndex()} title={t.sections.objectives}>
           <ul className="space-y-3 list-disc pl-5">
             {project.objectives[language].map((item) => (
               <li key={item}>{item}</li>
@@ -146,11 +153,11 @@ const Project = () => {
           </ul>
         </CaseStudySection>
 
-        <CaseStudySection index="04" title={t.sections.dataset}>
+        <CaseStudySection index={nextIndex()} title={t.sections.dataset}>
           <p>{project.dataset[language]}</p>
         </CaseStudySection>
 
-        <CaseStudySection index="05" title={t.sections.methodology}>
+        <CaseStudySection index={nextIndex()} title={t.sections.methodology}>
           <ol className="space-y-3 list-decimal pl-5">
             {project.methodology[language].map((step) => (
               <li key={step}>{step}</li>
@@ -158,7 +165,7 @@ const Project = () => {
           </ol>
         </CaseStudySection>
 
-        <CaseStudySection index="06" title={t.sections.cleaning}>
+        <CaseStudySection index={nextIndex()} title={t.sections.cleaning}>
           <ul className="space-y-3 list-disc pl-5">
             {project.dataCleaningProcess[language].map((item) => (
               <li key={item}>{item}</li>
@@ -166,7 +173,7 @@ const Project = () => {
           </ul>
         </CaseStudySection>
 
-        <CaseStudySection index="07" title={t.sections.validation}>
+        <CaseStudySection index={nextIndex()} title={t.sections.validation}>
           <ul className="space-y-3 list-disc pl-5">
             {project.validationRules[language].map((rule) => (
               <li key={rule}>{rule}</li>
@@ -174,7 +181,30 @@ const Project = () => {
           </ul>
         </CaseStudySection>
 
-        <CaseStudySection index="08" title={t.sections.results}>
+        {project.codeExamples && project.codeExamples.length > 0 && (
+          <CaseStudySection index={nextIndex()} title={t.sections.codeExamples}>
+            <div className="space-y-8">
+              {project.codeExamples.map((example) => (
+                <div key={example.title.en} className="space-y-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg font-semibold text-foreground">
+                      {example.title[language]}
+                    </h3>
+                    <span className="text-label">{example.language}</span>
+                  </div>
+                  <p className="text-sm md:text-base text-muted-foreground">
+                    {example.description[language]}
+                  </p>
+                  <pre className="bg-secondary/40 border border-separator p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-foreground leading-relaxed">
+                    <code>{example.code}</code>
+                  </pre>
+                </div>
+              ))}
+            </div>
+          </CaseStudySection>
+        )}
+
+        <CaseStudySection index={nextIndex()} title={t.sections.results}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
             {project.results.map((metric) => (
               <div key={metric.label.en} className="border border-separator p-5 space-y-2">
@@ -187,9 +217,14 @@ const Project = () => {
               </div>
             ))}
           </div>
+          {project.resultsNote && (
+            <p className="text-sm md:text-base text-muted-foreground pt-2">
+              {project.resultsNote[language]}
+            </p>
+          )}
         </CaseStudySection>
 
-        <CaseStudySection index="09" title={t.sections.limitations}>
+        <CaseStudySection index={nextIndex()} title={t.sections.limitations}>
           <ul className="space-y-3 list-disc pl-5">
             {project.limitations[language].map((item) => (
               <li key={item}>{item}</li>
@@ -197,8 +232,12 @@ const Project = () => {
           </ul>
         </CaseStudySection>
 
-        <CaseStudySection index="10" title={t.sections.files}>
-          <ProjectFilesCard workbookFile={project.workbookFile} language={language} />
+        <CaseStudySection index={nextIndex()} title={t.sections.screenshots}>
+          <ProjectEvidenceGallery items={project.evidenceGallery} language={language} />
+        </CaseStudySection>
+
+        <CaseStudySection index={nextIndex()} title={t.sections.files}>
+          <ProjectFilesCard deliverables={project.deliverables} language={language} />
         </CaseStudySection>
       </div>
 
