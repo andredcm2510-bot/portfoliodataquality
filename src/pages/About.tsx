@@ -1,6 +1,6 @@
-import { User } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { useLanguage } from "@/contexts/LanguageContext";
+import portraitAsset from "@/assets/howard-cardozo-portrait.png.asset.json";
 
 const aboutCopy = {
   en: {
@@ -10,8 +10,7 @@ const aboutCopy = {
       "My technical background in spreadsheets, SQL, and programming allows me to approach data quality challenges with analytical thinking, attention to detail, and a structured methodology.",
       "My professional focus is data cleaning, validation, standardization, and quality control.",
     ],
-    portraitLabel: "Professional Portrait",
-    portraitNote: "Space reserved for a real photograph.",
+    portraitAlt: "Howard Cardozo — Professional Portrait",
     skillsHeading: "Technical Skills",
     skillGroups: [
       {
@@ -62,8 +61,7 @@ const aboutCopy = {
       "Mi formación técnica en hojas de cálculo, SQL y programación me permite abordar los retos de calidad de datos con pensamiento analítico, atención al detalle y una metodología estructurada.",
       "Mi enfoque profesional se centra en la limpieza, validación, estandarización y control de calidad de datos.",
     ],
-    portraitLabel: "Fotografía Profesional",
-    portraitNote: "Espacio reservado para incorporar una fotografía real.",
+    portraitAlt: "Howard Cardozo — Fotografía Profesional",
     skillsHeading: "Habilidades Técnicas",
     skillGroups: [
       {
@@ -136,12 +134,12 @@ const About = () => {
               className="lg:col-span-4 lg:pt-6 animate-fade-in-up"
               style={{ animationDelay: "0.15s" }}
             >
-              <div className="aspect-[4/5] border border-separator bg-secondary/40 flex flex-col items-center justify-center text-center p-8 gap-3">
-                <User size={32} className="text-muted-foreground/60" strokeWidth={1.25} />
-                <p className="text-label">{t.portraitLabel}</p>
-                <p className="text-xs text-muted-foreground max-w-[180px] leading-relaxed">
-                  {t.portraitNote}
-                </p>
+              <div className="aspect-[4/5] border border-separator bg-secondary overflow-hidden">
+                <img
+                  src={portraitAsset.url}
+                  alt={t.portraitAlt}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
             </div>
           </div>
