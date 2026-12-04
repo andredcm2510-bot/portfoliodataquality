@@ -1,11 +1,44 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface FooterProps {
   variant?: "default" | "echelon";
 }
 
+const footerCopy = {
+  en: {
+    locationTitle: "Location",
+    locationValue: "Cartagena, Colombia",
+    navigationTitle: "Navigation",
+    projects: "Projects",
+    about: "About",
+    contact: "Contact",
+    contactTitle: "Contact",
+    upworkProfile: "Upwork Profile",
+    legalTitle: "Legal",
+    copyright: "© 2026 Howard Cardozo",
+    rights: "All Rights Reserved",
+    subtitle: "Data Quality & Management",
+  },
+  es: {
+    locationTitle: "Ubicación",
+    locationValue: "Cartagena, Colombia",
+    navigationTitle: "Navegación",
+    projects: "Proyectos",
+    about: "Acerca de",
+    contact: "Contacto",
+    contactTitle: "Contacto",
+    upworkProfile: "Perfil de Upwork",
+    legalTitle: "Legal",
+    copyright: "© 2026 Howard Cardozo",
+    rights: "Todos los derechos reservados",
+    subtitle: "Calidad y Gestión de Datos",
+  },
+};
+
 export function Footer({ variant = "default" }: FooterProps) {
-  const currentYear = new Date().getFullYear();
+  const { language } = useLanguage();
+  const t = footerCopy[language];
 
   if (variant === "echelon") {
     return (
@@ -15,39 +48,46 @@ export function Footer({ variant = "default" }: FooterProps) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {/* Location */}
             <div className="space-y-3">
-              <p className="text-label">Location</p>
+              <p className="text-label">{t.locationTitle}</p>
               <div className="text-sm text-foreground space-y-1">
-                <p>São Paulo, SP</p>
-                <p>Brazil</p>
+                <p>{t.locationValue}</p>
               </div>
             </div>
 
-            {/* Gallery */}
+            {/* Navigation */}
             <div className="space-y-3">
-              <p className="text-label">Gallery</p>
+              <p className="text-label">{t.navigationTitle}</p>
               <div className="text-sm space-y-1">
-                <Link to="/work" className="block text-foreground hover:text-accent transition-colors">Projects</Link>
-                <Link to="/about" className="block text-foreground hover:text-accent transition-colors">About</Link>
-                <Link to="/contact" className="block text-foreground hover:text-accent transition-colors">Contact</Link>
+                <Link to="/work" className="block text-foreground hover:text-accent transition-colors">{t.projects}</Link>
+                <Link to="/about" className="block text-foreground hover:text-accent transition-colors">{t.about}</Link>
+                <Link to="/contact" className="block text-foreground hover:text-accent transition-colors">{t.contact}</Link>
               </div>
             </div>
 
             {/* Contact */}
             <div className="space-y-3">
-              <p className="text-label">Contact</p>
+              <p className="text-label">{t.contactTitle}</p>
               <div className="text-sm text-foreground space-y-1">
-                <a href="mailto:hello@jordanstudio.com" className="block hover:text-accent transition-colors">
-                  hello@jordanstudio.com
+                <a href="mailto:howarddcm2310@gmail.com" className="block hover:text-accent transition-colors break-all">
+                  howarddcm2310@gmail.com
                 </a>
-                <p>+55 11 9999-9999</p>
+                <a
+                  href="https://www.upwork.com/freelancers/~0113b3483eca952f08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block hover:text-accent transition-colors"
+                >
+                  {t.upworkProfile}
+                </a>
               </div>
             </div>
 
             {/* Copyright */}
             <div className="space-y-3">
-              <p className="text-label">Legal</p>
+              <p className="text-label">{t.legalTitle}</p>
               <div className="text-sm text-muted-foreground space-y-1">
-                <p>© {currentYear} All Rights Reserved</p>
+                <p>{t.copyright}</p>
+                <p>{t.rights}</p>
               </div>
             </div>
           </div>
@@ -61,7 +101,7 @@ export function Footer({ variant = "default" }: FooterProps) {
                 key={i}
                 className="font-display text-6xl md:text-8xl lg:text-[10rem] font-bold text-foreground mx-12"
               >
-                @JORDANSTUDIO
+                HOWARD CARDOZO
               </span>
             ))}
           </div>
@@ -77,23 +117,23 @@ export function Footer({ variant = "default" }: FooterProps) {
         <div className="flex flex-col md:flex-row justify-between gap-8">
           {/* Left */}
           <div className="space-y-4">
-            <p className="font-display text-xl font-semibold">Jordan Studio</p>
+            <p className="font-display text-xl font-semibold">Howard Cardozo</p>
             <p className="text-muted-foreground text-sm">
-              Design & Illustration
+              {t.subtitle}
             </p>
           </div>
 
           {/* Center */}
           <div className="flex gap-8 text-sm text-muted-foreground">
-            <Link to="/work" className="hover-highlight">Work</Link>
-            <Link to="/about" className="hover-highlight">About</Link>
-            <Link to="/contact" className="hover-highlight">Contact</Link>
+            <Link to="/work" className="hover-highlight">{t.projects}</Link>
+            <Link to="/about" className="hover-highlight">{t.about}</Link>
+            <Link to="/contact" className="hover-highlight">{t.contact}</Link>
           </div>
 
           {/* Right */}
           <div className="text-sm text-muted-foreground">
-            <p>© {currentYear} Jordan Studio</p>
-            <p className="mt-1">São Paulo, Brazil</p>
+            <p>{t.copyright}</p>
+            <p className="mt-1">{t.locationValue}</p>
           </div>
         </div>
       </div>
