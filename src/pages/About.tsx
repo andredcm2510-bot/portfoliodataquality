@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { CertificationsSection } from "@/components/CertificationsSection";
 import { useLanguage } from "@/contexts/LanguageContext";
 import portraitAsset from "@/assets/howard-cardozo-portrait.png.asset.json";
 
@@ -44,15 +45,6 @@ const aboutCopy = {
       degree: "Systems Engineering",
       institution: "University of Cartagena",
     },
-    certificationsHeading: "Certifications",
-    certifications: [
-      { title: "Analyze Data with SQL Skill Path", issuer: "Codecademy" },
-      { title: "Advanced Spreadsheet Tools", issuer: "SENA" },
-      { title: "Introduction to Data Science", issuer: "Santander Open Academy" },
-      { title: "Google Artificial Intelligence and Productivity", issuer: "Santander Open Academy" },
-      { title: "Implementation of Artificial Intelligence Tools for Productivity Optimization", issuer: "SENA" },
-      { title: "Variables and Control Structures in Python", issuer: "SENA" },
-    ],
   },
   es: {
     pageTitle: "Sobre Mí",
@@ -95,15 +87,6 @@ const aboutCopy = {
       degree: "Ingeniería de Sistemas",
       institution: "Universidad de Cartagena",
     },
-    certificationsHeading: "Certificaciones",
-    certifications: [
-      { title: "Analyze Data with SQL Skill Path", issuer: "Codecademy" },
-      { title: "Herramientas Avanzadas de Hoja de Cálculo", issuer: "SENA" },
-      { title: "Introducción a la Ciencia de Datos", issuer: "Santander Open Academy" },
-      { title: "Google: Inteligencia Artificial y Productividad", issuer: "Santander Open Academy" },
-      { title: "Implementación de Herramientas de Inteligencia Artificial para la Optimización de la Productividad", issuer: "SENA" },
-      { title: "Variables y Estructuras de Control en Python", issuer: "SENA" },
-    ],
   },
 };
 
@@ -193,22 +176,7 @@ const About = () => {
           </div>
 
           {/* Certifications */}
-          <div className="border-t border-separator pt-12 md:pt-16 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-            <h2 className="text-label mb-8">{t.certificationsHeading}</h2>
-            <ul className="divide-y divide-separator border-t border-b border-separator">
-              {t.certifications.map((cert) => (
-                <li
-                  key={cert.title}
-                  className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                >
-                  <span className="text-base md:text-lg text-foreground">{cert.title}</span>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground shrink-0">
-                    {cert.issuer}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CertificationsSection language={language} />
         </div>
       </section>
     </Layout>
