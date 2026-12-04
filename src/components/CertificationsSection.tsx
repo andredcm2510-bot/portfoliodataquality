@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp, Maximize2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Language } from "@/contexts/LanguageContext";
-import { certifications, CertificationItem } from "@/data/certifications";
+import {
+  CERTIFICATION_CATEGORIES,
+  certifications,
+  CertificationItem,
+  getOrderedCertifications,
+} from "@/data/certifications";
 
 interface CertificationsSectionProps {
   language: Language;
@@ -14,7 +19,7 @@ const copy = {
     description:
       "Continuous learning in data management, programming, information technology, and analytical problem-solving.",
     issuedLabel: "Issued",
-    viewCredential: "View Credential",
+    viewCredential: "View Credential ↗",
     enlargeCertificate: "Enlarge certificate",
     viewAll: "View All Certifications",
     showLess: "Show Featured Only",
@@ -24,7 +29,7 @@ const copy = {
     description:
       "Formación continua en gestión de datos, programación, tecnologías de la información y resolución analítica de problemas.",
     issuedLabel: "Expedido",
-    viewCredential: "Ver Credencial",
+    viewCredential: "Ver credencial ↗",
     enlargeCertificate: "Ampliar certificado",
     viewAll: "Ver Todas las Certificaciones",
     showLess: "Mostrar Solo Destacadas",
@@ -36,9 +41,8 @@ export function CertificationsSection({ language }: CertificationsSectionProps) 
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
   const t = copy[language];
 
-  const featured = certifications.filter((c) => c.featured);
-  const additional = certifications.filter((c) => !c.featured);
-  const visibleCertifications = showAll ? [...featured, ...additional] : featured;
+  const additionalCount = certifications.filter((c) => !c.featured).length;
+  const visibleCertifications = getOrderedCertifications(showAll);
 
   return (
     <div className="border-t border-separator pt-12 md:pt-16 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
@@ -75,7 +79,7 @@ export function CertificationsSection({ language }: CertificationsSectionProps) 
               )}
 
               <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
-                {cert.category[language]}
+                {CERTIFICATION_CATEGORIES[cert.categoryId][language]}
               </p>
 
               <div className="space-y-2">
@@ -109,10 +113,9 @@ export function CertificationsSection({ language }: CertificationsSectionProps) 
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-widest px-4 py-2.5 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-colors"
+                    className="inline-flex items-center text-xs font-sans uppercase tracking-widest text-foreground border-b border-foreground/40 pb-1 hover:border-foreground hover:opacity-75 transition-all"
                   >
-                    <span>{t.viewCredential}</span>
-                    <ArrowUpRight size={14} />
+                    {t.viewCredential}
                   </a>
                 )}
               </div>
@@ -121,7 +124,7 @@ export function CertificationsSection({ language }: CertificationsSectionProps) 
         ))}
       </div>
 
-      {additional.length > 0 && (
+      {additionalCount > 0 && (
         <div className="mt-10">
           <button
             type="button"
